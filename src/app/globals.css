@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  --color-glow: #A855F7;
+  --color-deep: #6D28D9;
+  --color-dark-purple: #581C87;
+  --color-ink: #080808;
+  --color-ink-2: #111111;
+  --color-surface: #18181B;
+  --color-off: #F7F7F7;
+  --color-line: #E5E7EB;
+  --color-muted: #71717A;
+  --font-display: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
+  --font-brush: var(--font-marker), cursive;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+html, body { overflow-x: clip; }
+body { @apply bg-white text-ink antialiased font-sans; }
+:focus-visible { outline: 2px solid var(--color-glow); outline-offset: 2px; }
+
+@utility container-x { @apply mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10; }
+@utility h-display { @apply font-display font-extrabold uppercase leading-[0.95] tracking-tight; }
+@utility h-brush { @apply font-brush leading-[0.95]; }
+@utility btn { @apply whitespace-nowrap inline-flex items-center justify-center gap-2 font-display font-bold uppercase tracking-wide text-lg px-6 h-12 rounded-md transition-all duration-200 select-none disabled:opacity-50 disabled:pointer-events-none; }
+@utility btn-primary { @apply btn bg-glow text-white hover:bg-deep shadow-[0_0_0_1px_rgba(168,85,247,.6),0_8px_30px_-8px_rgba(168,85,247,.8)] hover:shadow-[0_0_0_1px_rgba(168,85,247,.9),0_10px_40px_-6px_rgba(168,85,247,1)]; }
+@utility btn-outline { @apply btn border-2 border-glow bg-black/40 text-white backdrop-blur-sm hover:bg-glow/20; }
+@utility btn-dark { @apply btn bg-ink text-white hover:bg-surface; }
+@utility btn-ghost { @apply btn border border-line bg-white text-ink hover:border-glow hover:text-deep; }
+@utility input { @apply w-full h-11 rounded-md border border-line bg-white px-3 text-[15px] text-ink placeholder:text-zinc-400 focus:border-glow focus:outline-none focus:ring-2 focus:ring-glow/30; }
+@utility textarea { @apply input h-auto min-h-28 py-2.5; }
+@utility label { @apply mb-1.5 block text-sm font-semibold text-zinc-800; }
+@utility chip { @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold; }
+@utility card { @apply rounded-lg border border-line bg-white; }
+@utility grunge { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E"); }
+@utility rough-edge { clip-path: polygon(0 2%, 3% 0, 30% 1.5%, 55% 0, 80% 1%, 100% 0, 99% 30%, 100% 60%, 99% 100%, 70% 98.5%, 40% 100%, 12% 98.5%, 0 100%, 1% 60%, 0 30%); }
+@utility diag-top { clip-path: polygon(0 4%, 100% 0, 100% 100%, 0 100%); }
+
+@utility skeleton { @apply animate-pulse rounded bg-zinc-200; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+@keyframes marquee { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+.animate-marquee { animation: marquee 40s linear infinite; }
+.paused .animate-marquee { animation-play-state: paused; }
+@keyframes kenburns { from { transform: scale(1.08) } to { transform: scale(1) } }
+.animate-kenburns { animation: kenburns 14s ease-out forwards; }
