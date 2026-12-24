@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin } from "lucide-react";
 import { ContactForm } from "@/components/forms/Forms";
 import { InstagramIcon } from "@/components/layout/Icons";
 import { getSettings } from "@/lib/settings";
@@ -12,7 +12,6 @@ export default async function ContactPage() {
   const s = await getSettings();
   const items = [
     { i: Mail, l: "Email", v: s.contact.email, h: `mailto:${s.contact.email}` },
-    { i: Phone, l: "Phone", v: s.contact.phone, h: `tel:${s.contact.phone.replace(/[^\d+]/g, "")}` },
     { i: InstagramIcon, l: "Instagram", v: `@${s.contact.instagram}`, h: s.contact.instagramUrl },
     { i: MapPin, l: "Location", v: s.contact.location },
   ];

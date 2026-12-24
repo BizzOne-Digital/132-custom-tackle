@@ -41,10 +41,11 @@ export const JigWeight = model("JigWeight", new Schema({
 
 export const HookModel = model("HookModel", new Schema({
   key: { type: String, required: true, unique: true }, // "bkk-9003"
-  name: { type: String, required: true },              // "BKK 9003"
-  descriptor: String,                                  // "3X"
+  name: { type: String, required: true },              // customer-facing, e.g. "BKK Strong 3X" (no model numbers)
+  descriptor: String,
   description: String,
   image: String,
+  sortOrder: { type: Number, default: 0 },
   active: { type: Boolean, default: true },
   // per-model approved sizes; compatibility != availability
   sizes: [{ size: String, enabled: { type: Boolean, default: false }, _id: false }],
@@ -223,6 +224,9 @@ export const FinishGallery = model("FinishGallery", new Schema({
 export const GalleryImage = model("GalleryImage", new Schema({
   image: String, alt: String, caption: String, tempStock: { type: Boolean, default: false },
   sortOrder: Number, published: { type: Boolean, default: true },
+  // Public "Submit Your Catch" entries arrive unpublished with a private photo until an admin approves them.
+  source: { type: String, default: "admin" }, species: String, location: String,
+  submitterName: String, submitterInstagram: String, submitterEmail: { type: String, select: false },
 }, ts));
 
 export const FAQ = model("FAQ", new Schema({

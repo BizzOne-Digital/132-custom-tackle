@@ -24,8 +24,9 @@ async function main() {
   // Hook models: compatible sizes enabled through 5/0; 6/0 & 7/0 OFF until client confirms stock & cost.
   const enabledUpTo = HOOK_SIZES.indexOf("5/0");
   const sizes = HOOK_SIZES.map((s, i) => ({ size: s, enabled: i <= enabledUpTo }));
-  await up(HookModel, { key: "bkk-9003" }, { name: "BKK 9003", descriptor: "3X", description: "Heavy-wire 3X strength hook.", sizes, active: true });
-  await up(HookModel, { key: "bkk-9004" }, { name: "BKK 9004", descriptor: "Standard", description: "Standard-wire hook.", sizes, active: true });
+  // Customer-facing names per client: Standard 1X listed first, Strong 3X second. Model numbers stay internal (key only).
+  await up(HookModel, { key: "bkk-9004" }, { name: "BKK Standard 1X", descriptor: "", description: "Standard-wire hook.", sortOrder: 1, sizes, active: true });
+  await up(HookModel, { key: "bkk-9003" }, { name: "BKK Strong 3X", descriptor: "", description: "Heavy-wire 3X strength hook.", sortOrder: 2, sizes, active: true });
 
   for (const [weightKey, s] of Object.entries(DEFAULT_COMPAT)) await up(HookCompatibilityRule, { weightKey }, { sizes: s });
 

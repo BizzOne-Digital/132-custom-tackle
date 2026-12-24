@@ -52,6 +52,12 @@ export function ResourceForm({ resourceKey, id }: { resourceKey: string; id: str
               <button onClick={async () => { if (await api("/api/admin/fit-publish-photo", "POST", { id })) { toast.success("Photo published"); location.reload(); } }} className="btn-ghost h-10 text-sm">Publish photo</button>
             </>
           )}
+          {resourceKey === "gallery" && !isNew && typeof doc.image === "string" && /^\d+-[a-f0-9]+\.\w+$/.test(doc.image) && (
+            <>
+              <a href={`/api/private-uploads/${doc.image}`} target="_blank" className="btn-ghost h-10 text-sm">View submitted photo</a>
+              <button onClick={async () => { if (await api("/api/admin/gallery-publish-photo", "POST", { id })) { toast.success("Catch approved and published"); location.reload(); } }} className="btn-ghost h-10 text-sm">Approve &amp; publish</button>
+            </>
+          )}
           {resourceKey === "custom-color-requests" && typeof doc.referenceImage === "string" && doc.referenceImage && <a href={`/api/private-uploads/${doc.referenceImage}`} target="_blank" className="btn-ghost h-10 text-sm">View reference photo</a>}
           <button onClick={save} disabled={saving} className="btn-primary h-10 text-base">{saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}Save</button>
         </div>

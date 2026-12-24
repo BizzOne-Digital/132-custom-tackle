@@ -66,7 +66,7 @@ export function BuilderPromo() {
       <div className="container-x grid items-center gap-12 lg:grid-cols-2">
         <Reveal dir="left" className="relative mx-auto aspect-square w-full max-w-lg">
           <div className="absolute inset-0 overflow-hidden rounded-2xl border border-glow/30 shadow-[0_0_80px_-20px_rgba(168,85,247,.7)]"><Image src={IMG.colorHeads} alt="Jig heads in stock paint colors" fill sizes="(min-width:1024px) 40vw, 90vw" className="object-cover" /></div>
-          <span className="absolute bottom-6 left-6 rounded border border-glow/50 bg-black/60 px-3 py-1 font-display text-sm uppercase tracking-wider text-glow">BKK 9003 · BKK 9004</span>
+          <span className="absolute bottom-6 left-6 rounded border border-glow/50 bg-black/60 px-3 py-1 font-display text-sm uppercase tracking-wider text-glow">BKK Standard 1X · BKK Strong 3X</span>
         </Reveal>
         <Reveal dir="right">
           <h2 className="h-brush text-5xl sm:text-6xl lg:text-7xl">Build It <span className="text-glow">Your Way.</span></h2>

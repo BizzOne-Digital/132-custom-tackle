@@ -56,8 +56,8 @@ export const RESOURCES: Resource[] = [
     { name: "ounces", label: "Ounces", type: "number", required: true, list: true }, { name: "sortOrder", label: "Sort order", type: "number" }, active(),
   ] },
   { key: "hook-models", label: "Hook Models", model: "HookModel", group: "Jig Builder", titleField: "name", tags: ["catalog", "builder"], fields: [
-    { name: "key", label: "Key", type: "text", required: true, list: true }, { name: "name", label: "Name", type: "text", required: true, list: true },
-    { name: "descriptor", label: "Descriptor", type: "text", list: true, help: "e.g. 3X, Standard" }, { name: "description", label: "Description", type: "textarea" },
+    { name: "key", label: "Key", type: "text", required: true, list: true }, { name: "name", label: "Name (customer-facing)", type: "text", required: true, list: true, help: "Shown in the builder. Do not include model numbers, e.g. BKK Strong 3X." },
+    { name: "descriptor", label: "Descriptor", type: "text", list: true, help: "Optional, shown in brackets after the name. Leave blank if the name already says it." }, { name: "sortOrder", label: "Display order", type: "number", list: true }, { name: "description", label: "Description", type: "textarea" },
     { name: "image", label: "Image", type: "image", folder: "products" },
     { name: "sizes", label: "Approved sizes for this model", type: "sizes", help: "Compatibility ≠ availability. Enable only sizes with confirmed stock & cost. 6/0 and 7/0 stay off until confirmed." },
     active(),
@@ -123,7 +123,11 @@ export const RESOURCES: Resource[] = [
   ] },
   { key: "gallery", label: "Fishing Gallery", model: "GalleryImage", group: "Content", titleField: "alt", tags: ["gallery"], sort: { sortOrder: 1 }, fields: [
     { name: "image", label: "Image", type: "image", folder: "gallery", required: true, list: true }, { name: "alt", label: "Alt text", type: "text", required: true, list: true },
-    { name: "caption", label: "Caption", type: "text" }, { name: "tempStock", label: "Temporary stock image", type: "boolean", list: true }, { name: "sortOrder", label: "Sort", type: "number" }, pub(),
+    { name: "caption", label: "Caption", type: "text" },
+    { name: "source", label: "Source", type: "select", options: ["admin", "public"], list: true, help: "public = sent through Submit Your Catch. Use “Approve & publish” to make its photo public." },
+    { name: "species", label: "Species", type: "text" }, { name: "location", label: "Location", type: "text" },
+    { name: "submitterName", label: "Submitted by", type: "text" }, { name: "submitterInstagram", label: "Submitter Instagram", type: "text" },
+    { name: "tempStock", label: "Temporary stock image", type: "boolean", list: true }, { name: "sortOrder", label: "Sort", type: "number" }, pub(),
   ] },
   { key: "faq", label: "FAQ", model: "FAQ", group: "Content", titleField: "question", search: ["question"], tags: ["faq"], sort: { category: 1, sortOrder: 1 }, fields: [
     { name: "category", label: "Category", type: "text", list: true }, { name: "question", label: "Question", type: "text", required: true, list: true },

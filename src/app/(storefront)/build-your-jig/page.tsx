@@ -6,7 +6,7 @@ import { JigBuilder } from "@/components/builder/JigBuilder";
 import { PageHero } from "@/components/shared/PageHero";
 import { IMG } from "@/config/images";
 
-export const metadata: Metadata = { title: "Build Your Jig", description: "Configure a custom football swing jig: choose weight, BKK hook model and size, and stock paint color.", alternates: { canonical: "/build-your-jig" } };
+export const metadata: Metadata = { title: "Build Your Jig", description: "Configure a custom football swing jig: choose weight, BKK hook type and size, and stock paint color.", alternates: { canonical: "/build-your-jig" } };
 
 export default async function BuildPage() {
   const data = await getBuilderData();

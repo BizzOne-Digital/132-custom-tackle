@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "About 132", description: "132 Custom
 const blocks = [
   { t: "Our Story", d: "132 Custom Tackle is an independent tackle brand from Wilmington, California. We make affordable jigs for the waters we fish around LA Harbor and along the SoCal coast.", img: IMG.harborAngler },
   { t: "Built in Wilmington", d: "Cranes, containers, breakwalls and rock — this is home water. Our jigs are shaped by the harbor and the coastline we fish.", img: IMG.wilmingtonMono },
-  { t: "Designed for the Waters We Fish", d: "Football swing jigs and weedless football swim jigs for rock, structure, grass and cover — the kind of water SoCal bass live in.", img: IMG.shoreFishing },
+  { t: "Designed for the Waters We Fish", d: "We build custom jigs for the waters we fish in Southern California, from rocky shorelines to harbor docks and kelp beds.", img: IMG.shoreFishing },
   { t: "Affordable Tackle", d: "Good tackle shouldn't break the bank. We keep our jigs priced so you can fish them hard and not worry about the snag.", img: IMG.community },
 ];
 
@@ -34,8 +34,8 @@ export default function AboutPage() {
           <div className="container-x grid gap-8 md:grid-cols-3">
             {[["Working with Local Anglers", "We work with local anglers to help people find the right setup for the water they fish."],
               ["Bait Maker & Shop Partnerships", "We partner with bait makers and independent tackle shops — see Wholesale / Dealers."],
-              ["Our Fishing Community", "Follow along on Instagram and share your catches with the 132 community."]].map(([t, d]) => (
-              <Reveal key={t} className="border-l-2 border-glow pl-5"><h3 className="font-display text-2xl font-bold uppercase">{t}</h3><p className="mt-2 text-zinc-400">{d}</p></Reveal>
+              ["Our Fishing Community", "Follow along on Instagram and share your catches with the fishing community."]].map(([t, d]) => (
+              <Reveal key={t} className="border-l-2 border-glow pl-5"><h3 className="font-display text-2xl font-bold uppercase">{t}</h3><p className="mt-2 text-zinc-400">{d}</p>{t === "Our Fishing Community" && <Link href="/submit-your-catch" className="btn-primary mt-4 h-11 text-base">Submit Your Catch</Link>}</Reveal>
             ))}
           </div>
         </section>

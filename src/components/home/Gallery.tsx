@@ -2,6 +2,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { Pause, Play } from "lucide-react";
+import Link from "next/link";
 import { InstagramIcon } from "@/components/layout/Icons";
 
 export function CommunityGallery({ images, instagramUrl }: { images: { src: string; alt: string }[]; instagramUrl: string }) {
@@ -14,7 +15,8 @@ export function CommunityGallery({ images, instagramUrl }: { images: { src: stri
           <h2 className="h-brush text-4xl sm:text-6xl">Follow the <span className="text-glow">132</span> Community</h2>
           <p className="mt-3 text-zinc-400">Catches, rigs and coastline from LA Harbor and beyond.</p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
+          <Link href="/submit-your-catch" className="btn-outline h-12">Submit Your Catch</Link>
           <button onClick={() => setPaused((p) => !p)} className="btn-outline h-12 w-12 px-0" aria-label={paused ? "Play gallery" : "Pause gallery"}>{paused ? <Play className="h-5 w-5" /> : <Pause className="h-5 w-5" />}</button>
           <a href={instagramUrl} target="_blank" rel="noopener noreferrer" className="btn-primary h-12"><InstagramIcon /> Follow on Instagram</a>
         </div>

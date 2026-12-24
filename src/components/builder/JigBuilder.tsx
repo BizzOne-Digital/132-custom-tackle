@@ -68,7 +68,7 @@ export function JigBuilder({ data }: { data: BuilderData }) {
   };
 
   const summary: [string, string | undefined][] = [
-    ["Weight", weightObj?.label], ["Hook Model", hookObj ? `${hookObj.name}${hookObj.descriptor ? ` (${hookObj.descriptor})` : ""}` : undefined],
+    ["Weight", weightObj?.label], ["Hook Type", hookObj ? `${hookObj.name}${hookObj.descriptor ? ` (${hookObj.descriptor})` : ""}` : undefined],
     ["Hook Size", size || undefined], ["Color", colorObj?.name], ["Pack", variant?.packLabel],
   ];
 
@@ -103,7 +103,7 @@ export function JigBuilder({ data }: { data: BuilderData }) {
           </div>
         </BStep>
 
-        <BStep n={2} title="Select Hook Model" active={step === 2} done={!!hook} locked={!weight}>
+        <BStep n={2} title="Select Hook Type" active={step === 2} done={!!hook} locked={!weight}>
           <div className="grid gap-3 sm:grid-cols-2">
             {data.hookModels.map((h) => {
               const ok = hookAvailable(h.key);

@@ -60,11 +60,11 @@ export function WholesaleForm() {
   );
 }
 
-function PhotoUpload({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+function PhotoUpload({ value, onChange, label = "Reference photo (optional)" }: { value: string; onChange: (v: string) => void; label?: string }) {
   const [busy, setBusy] = useState(false); const [preview, setPreview] = useState<string | null>(null);
   return (
     <div>
-      <span className="label">Reference photo (optional)</span>
+      <span className="label">{label}</span>
       {value ? (
         <div className="flex items-center gap-3 rounded-md border border-line p-2">
           {preview && <img src={preview} alt="Selected reference" className="h-14 w-14 rounded object-cover" />}
@@ -100,7 +100,7 @@ export function CustomColorForm() {
         <select id="jigType" name="jigType" className="input" defaultValue=""><option value="" disabled>Select…</option><option>Football Swing Jig</option><option>Weedless Football Swim Jig</option><option>Not sure</option></select>
       </Field>
       <Field label="Desired weight" name="weight" errors={errors}><input id="weight" name="weight" className="input" placeholder="e.g. 3/8 oz" /></Field>
-      <Field label="Hook preference" name="hookPreference" errors={errors}><input id="hookPreference" name="hookPreference" className="input" placeholder="e.g. BKK 9004, 3/0" /></Field>
+      <Field label="Hook preference" name="hookPreference" errors={errors}><input id="hookPreference" name="hookPreference" className="input" placeholder="e.g. BKK Strong 3X, 3/0" /></Field>
       <Field label="Desired color" name="desiredColor" errors={errors} required><input id="desiredColor" name="desiredColor" className="input" placeholder="Describe the finish or color match" /></Field>
       <Field label="Quantity" name="quantity" errors={errors} required><input id="quantity" name="quantity" className="input" placeholder="e.g. 10 packs" /></Field>
       <div className="sm:col-span-2"><PhotoUpload value={photo} onChange={setPhoto} /></div>
@@ -124,12 +124,39 @@ export function FitSubmitForm() {
       <Field label="Bait model" name="baitModel" errors={errors} required><input name="baitModel" className="input" /></Field>
       <Field label="Bait length" name="baitLength" errors={errors} required><input name="baitLength" className="input" placeholder='e.g. 4.5"' /></Field>
       <Field label="Best-fitting hook brand" name="hookBrand" errors={errors} required><input name="hookBrand" className="input" placeholder="e.g. BKK" /></Field>
-      <Field label="Best-fitting hook model" name="hookModel" errors={errors} required><input name="hookModel" className="input" placeholder="e.g. 9004" /></Field>
+      <Field label="Best-fitting hook model" name="hookModel" errors={errors} required><input name="hookModel" className="input" placeholder="e.g. Strong 3X" /></Field>
       <Field label="Best-fitting hook size" name="hookSize" errors={errors} required><input name="hookSize" className="input" placeholder="e.g. 3/0" /></Field>
       <div className="sm:col-span-2"><PhotoUpload value={photo} onChange={setPhoto} /></div>
       <div className="sm:col-span-2"><Field label="Fit notes" name="notes" errors={errors}><textarea name="notes" rows={3} className="textarea" placeholder="How does it rig? Hook point exit, keeper fit, action…" /></Field></div>
       <p className="text-xs text-muted sm:col-span-2">All submissions are reviewed before publishing.</p>
       <button disabled={loading} className="btn-primary sm:col-span-2">{loading && <Loader2 className="h-5 w-5 animate-spin" />}Submit a Fit</button>
+    </form>
+  );
+}
+
+export function CatchSubmitForm() {
+  const { submit, loading, done, errors, setDone } = useFormSubmit("/api/forms/catch");
+  const [photo, setPhoto] = useState("");
+  if (done) return <Success msg={done} onReset={() => { setDone(null); setPhoto(""); }} />;
+  return (
+    <form noValidate className="relative grid gap-4 sm:grid-cols-2" onSubmit={async (e) => {
+      e.preventDefault(); const f = e.currentTarget; const o = formToObject(f);
+      if (await submit({ ...clean(o), image: photo, consent: o.consent === "on" })) { f.reset(); setPhoto(""); }
+    }}>
+      <Honeypot />
+      <div className="sm:col-span-2"><PhotoUpload value={photo} onChange={setPhoto} label="Your catch photo *" />{errors.image && <p className="mt-1 text-sm text-red-600">{errors.image[0]}</p>}</div>
+      <Field label="Your name" name="name" errors={errors} required><input id="cs-name" name="name" className="input" autoComplete="name" /></Field>
+      <Field label="Email" name="email" errors={errors} required hint="Never published"><input id="cs-email" name="email" type="email" className="input" autoComplete="email" /></Field>
+      <Field label="Instagram handle (optional)" name="instagram" errors={errors}><input id="cs-ig" name="instagram" className="input" placeholder="@yourhandle" /></Field>
+      <Field label="Species (optional)" name="species" errors={errors}><input id="cs-species" name="species" className="input" placeholder="e.g. Calico bass" /></Field>
+      <div className="sm:col-span-2"><Field label="Where was it caught? (optional)" name="location" errors={errors}><input id="cs-loc" name="location" className="input" placeholder="e.g. LA Harbor" /></Field></div>
+      <div className="sm:col-span-2"><Field label="Caption (optional)" name="caption" errors={errors}><textarea id="cs-cap" name="caption" rows={3} className="textarea" placeholder="Jig, weight, color, how you caught it…" /></Field></div>
+      <label className="flex items-start gap-2 text-sm text-zinc-700 sm:col-span-2">
+        <input type="checkbox" name="consent" className="mt-0.5 h-4 w-4 accent-glow" />
+        <span>This is my photo, and 132 Custom Tackle may show it in the website gallery.{errors.consent && <span className="block text-red-600">{errors.consent[0]}</span>}</span>
+      </label>
+      <p className="text-xs text-muted sm:col-span-2">Every photo is reviewed before it appears in the gallery.</p>
+      <button disabled={loading} className="btn-primary sm:col-span-2">{loading && <Loader2 className="h-5 w-5 animate-spin" />}Submit Your Catch</button>
     </form>
   );
 }

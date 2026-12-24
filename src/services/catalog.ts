@@ -14,7 +14,7 @@ const toColor = (c: any): PublicColor => ({ id: String(c._id), name: c.name, slu
 async function lookups() {
   const [weights, hooks, packs, cats, rules] = await Promise.all([
     JigWeight.find({ active: true }).sort({ sortOrder: 1 }).lean(),
-    HookModel.find({ active: true }).select("key name descriptor description image sizes").lean(),
+    HookModel.find({ active: true }).sort({ sortOrder: 1, name: 1 }).select("key name descriptor description image sizes").lean(),
     PackOption.find({ active: true }).lean(),
     Category.find({ published: true }).lean(),
     HookCompatibilityRule.find().lean(),

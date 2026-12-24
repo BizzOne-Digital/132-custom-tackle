@@ -48,4 +48,9 @@ export const fitSubmissionSchema = z.object({
   name: req(120), email: z.string().email(), baitMaker: req(120), baitModel: req(120), baitLength: req(40),
   hookBrand: req(80), hookModel: req(80), hookSize: req(20), notes: s(2000).optional(), image: s(300).optional(), ...spam,
 });
+export const catchSubmissionSchema = z.object({
+  name: req(120), email: z.string().email(), instagram: s(60).optional(), species: s(80).optional(), location: s(120).optional(),
+  caption: s(300).optional(), image: z.string({ message: "Please attach your catch photo" }).regex(/^\d{10,16}-[a-f0-9]{16}\.(png|jpg|webp)$/, "Please attach your catch photo"),
+  consent: z.literal(true, { message: "Please confirm we can share your photo" }), ...spam,
+});
 export const newsletterSchema = z.object({ email: z.string().email(), consent: z.literal(true), ...spam });

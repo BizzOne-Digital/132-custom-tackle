@@ -26,7 +26,7 @@ export default async function ShippingPage() {
               <p className="mt-2 text-zinc-600">Our shipping and returns policies are being finalized. For any question about an order, please contact us.</p>
             </div>
           )}
-          <article id="contact-information" className="card p-6"><h2 className="h-display text-2xl">Contact Information</h2><p className="mt-2 text-zinc-700">Email <a className="font-semibold text-deep" href={`mailto:${s.contact.email}`}>{s.contact.email}</a> or call {s.contact.phone}. You can also <Link href="/track-order" className="font-semibold text-deep">track an order</Link>.</p></article>
+          <article id="contact-information" className="card p-6"><h2 className="h-display text-2xl">Contact Information</h2><p className="mt-2 text-zinc-700">Email <a className="font-semibold text-deep" href={`mailto:${s.contact.email}`}>{s.contact.email}</a>. You can also <Link href="/track-order" className="font-semibold text-deep">track an order</Link>.</p></article>
         </div>
       </section>
     </>

@@ -29,8 +29,8 @@ export const DEFAULT_SETTINGS = {
     enabled: true,
   },
   contact: {
-    email: "wilmingtonbaitworks132@gmail.com",
-    phone: "+1 (424) 251-1385",
+    email: "WilmingtonBaitworks132@gmail.com",
+    phone: "",
     location: "Wilmington, California",
     instagram: "_1.3.2",
     instagramUrl: "https://www.instagram.com/_1.3.2/",

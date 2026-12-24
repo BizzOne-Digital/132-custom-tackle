@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin } from "lucide-react";
 import { Logo } from "@/components/shared/Logo";
 import { InstagramIcon } from "./Icons";
 import type { SiteSettingsData } from "@/config/site";
@@ -45,7 +45,6 @@ export function Footer({ s }: { s: SiteSettingsData }) {
             <h3 className={col}>Contact</h3>
             <ul className="mt-4 space-y-3 text-sm">
               <li><a className={`${a} flex items-start gap-2 break-all`} href={`mailto:${s.contact.email}`}><Mail className="mt-0.5 h-4 w-4 shrink-0 text-glow" />{s.contact.email}</a></li>
-              <li><a className={`${a} flex items-center gap-2`} href={`tel:${s.contact.phone.replace(/[^\d+]/g, "")}`}><Phone className="h-4 w-4 text-glow" />{s.contact.phone}</a></li>
               <li><a className={`${a} flex items-center gap-2`} href={s.contact.instagramUrl} target="_blank" rel="noopener noreferrer"><InstagramIcon className="h-4 w-4 text-glow" />@{s.contact.instagram}</a></li>
               <li className="flex items-center gap-2 text-zinc-400"><MapPin className="h-4 w-4 text-glow" />{s.contact.location}</li>
             </ul>
