@@ -1,4 +1,4 @@
-export const LOGO_URL = "/01-brand/logo.png";
+export const LOGO_URL = "/01-brand/official-logo.webp";
 
 export const NAV = [
   { href: "/", label: "Home" },
